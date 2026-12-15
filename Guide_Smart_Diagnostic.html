@@ -1,0 +1,1347 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Diagnostic · Guide de mise en ligne</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#162f46;font:16px/1.53 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:28px 20px}header{background:#102e46;color:white;padding:28px 32px;border-radius:20px;position:relative;overflow:hidden}header svg{position:absolute;right:4%;top:20%;width:24%;height:60%}small{font-size:12px;letter-spacing:1.6px;font-weight:750;color:#77e3cc}h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.4px;margin:6px 0}header p{margin:0;color:#ddeaf4;max-width:71%}.layout{display:grid;grid-template-columns:235px 1fr;gap:22px;margin-top:22px}article{background:white;border:1px solid #dfe6eb;border-radius:18px;padding:26px;min-width:0}nav{display:grid;gap:5px}button,a.go,label.go{font:inherit;font-weight:650;cursor:pointer;border:0;border-radius:10px;padding:11px 16px;display:inline-block;text-decoration:none;background:#006e62;color:white;margin:4px 4px 4px 0}button:hover,.go:hover{filter:brightness(.91)}nav button,.alt{background:#e5edf2;color:#173b53;text-align:left}nav button{background:transparent;margin:0;padding:12px}nav button[aria-current]{background:#d2eee8;color:#00584f}nav b{display:inline-block;width:28px}h2{font-size:25px;line-height:1.2;margin:8px 0 16px}article small{color:#006e62}li{margin:10px 0}ol{padding-left:23px}a{color:#00675e;overflow-wrap:anywhere}code{background:#edf3f7;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}input{font:inherit;padding:10px;width:100%;border:1px solid #92aab9;border-radius:8px;margin:5px 0 10px}label{font-weight:650}.note,details{padding:12px 15px;border-radius:10px;background:#edf5fa;margin:14px 0}.note{border-left:4px solid #078776;background:#edf9f5}summary{cursor:pointer;font-weight:650}footer{margin-top:22px;border-top:1px solid #dae4e9;padding-top:14px;display:flex;justify-content:space-between;gap:6px}aside p,.muted{font-size:14px;color:#496377}.files{display:flex;gap:6px;flex-wrap:wrap;font-size:14px}canvas{display:block;width:min(100%,246px);margin:10px auto;image-rendering:pixelated}[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}#warn{color:#9e3f11}progress{width:100%;accent-color:#00796b}button:focus-visible,a:focus-visible{outline:3px solid #e99626} @media(max-width:720px){.layout{display:block}nav{grid-template-columns:repeat(2,1fr);margin-bottom:14px}nav button{font-size:14px;padding:6px}header svg,aside p{display:none}header p{max-width:none}header,article{padding:19px}main{padding:12px}nav b{width:22px}}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 7px;text-align:left;border-bottom:1px solid #d6e5ec;overflow-wrap:anywhere}th{background:#e8f2f5}textarea{width:100%;font:15px/1.5 system-ui;color:#173b53;padding:12px;border:1px solid #95acba;border-radius:8px;resize:vertical}nav button{padding:8px 10px;font-size:15px}h3{font-size:18px;margin-bottom:5px}kbd{font:600 14px system-ui}article{align-self:start}aside{min-width:0}article p,li{overflow-wrap:anywhere} @media(max-width:720px){nav{display:flex;overflow:auto;gap:4px}nav button{white-space:nowrap}table{font-size:13px;table-layout:fixed}td,th{padding:6px 4px}article{padding:16px}} </style>
+<main><header><small>BUT MESURES PHYSIQUES</small><h1>Smart Diagnostic</h1><p>De la première mesure au diagnostic sur téléphone.</p><svg viewBox="0 0 220 100" aria-hidden="true"><path d="M4 46v8" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M10 43v14" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M16 41v18" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M22 44v12" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M28 45v10" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M34 37v26" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M40 31v38" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M46 34v32" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M52 47v6" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M58 31v38" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M64 19v62" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M70 20v60" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M76 37v26" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M82 33v34" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M88 12v76" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M94 8v84" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M100 26v48" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M106 42v16" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M112 16v68" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M118 8v84" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M124 20v60" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M130 44v12" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M136 29v42" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M142 19v62" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M148 25v50" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M154 40v20" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M160 41v18" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M166 33v34" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M172 34v32" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M178 41v18" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M184 47v6" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M190 43v14" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M196 42v16" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M202 45v10" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M208 47v6" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M214 47v6" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/></svg></header>
+<noscript>Téléchargez ce fichier et ouvrez-le dans Chrome, Edge ou Firefox avec JavaScript activé.</noscript>
+<div class="layout"><aside><nav id="menu"></nav><p>Gardez ce guide ouvert sur votre ordinateur. Chaque lien GitHub s’ouvre dans un autre onglet.</p><progress id="bar" max="13"></progress></aside>
+<article><small id="count"></small>
+<section><h2>Récupérer les 10 fichiers</h2>Le projet étudiant est inclus dans ce guide. Commencez sur un ordinateur.<p><a class="go" download="Smart_Diagnostic_etudiant.zip" href="data:application/zip;base64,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">Télécharger le ZIP étudiant</a></p>
+<ol><li>Dans <b>Téléchargements</b>, faites un clic droit sur le ZIP puis <b>Extraire tout</b> sous Windows. Sur Mac, double-cliquez sur le ZIP.</li><li>Ouvrez le dossier extrait. Vous devez voir ces dix fichiers ensemble.</li></ol><div class="files" id="list"></div>
+<details open><summary>Vérifier ma sélection avant l’envoi</summary><p>Choisissez les dix fichiers du dossier extrait en une fois. Ce contrôle vérifie leurs noms sur votre ordinateur. Il ne les envoie pas à GitHub.</p><input type="file" id="check" multiple aria-label="Vérifier les dix fichiers"><div role="status" id="report"></div></details>
+<div class="note">Gardez le dossier ouvert. Vous réutiliserez ces fichiers à l’étape 3.</div></section>
+<section><h2>Créer votre dépôt GitHub</h2><p>Le dépôt est le dossier en ligne qui contiendra votre application. Si vous en avez déjà un pour ce projet, passez directement au champ ci-dessous.</p>
+<a class="go" href="https://github.com/new">Créer un dépôt sur GitHub</a>
+<ol><li>Connectez-vous à votre compte personnel. Si nécessaire, <a href="https://github.com/signup">créez un compte</a>, puis revenez au bouton ci-dessus.</li><li>Dans <b>Owner</b>, choisissez votre compte. Dans <b>Repository name</b>, saisissez <code>smart-diagnostic-app</code>.</li><li>Sélectionnez <b>Public</b> et activez <b>Add README</b> pour obtenir une première liste de fichiers. Le code sera visible par tous.</li><li>Cliquez sur <b>Create repository</b>. Une fois le dépôt ouvert, copiez son adresse depuis la barre du navigateur et revenez ici.</li></ol>
+<label for="repo">Adresse de votre dépôt GitHub</label><input id="repo" type="url" autocomplete="off" placeholder="https://github.com/votre-pseudo/smart-diagnostic-app"><div id="warn" role="status"></div><p class="muted">Cette adresse sert à construire vos liens. Le guide ne vous demande aucun mot de passe. Si vous rouvrez le guide, recollez cette adresse.</p></section>
+<section><h2>Déposer les fichiers</h2><a class="go" id="upload">Ouvrir la page d’envoi</a><a id="home">Voir mon dépôt</a>
+<ol><li>Sur la page GitHub, cliquez sur <b>choose your files</b> ou glissez les dix fichiers dans la zone de dépôt.</li><li>Vérifiez que <code>index.html</code> est directement dans la liste, sans dossier devant son nom. Laissez le fichier README en place.</li><li>En bas, choisissez l’enregistrement direct sur <b id="upbr">main</b> si GitHub vous le demande, puis cliquez sur <b>Commit changes</b>. Confirmez si une fenêtre s’ouvre.</li></ol>
+<div class="note">Vérifiez dans l’onglet <b>Code</b> que vous voyez les dix fichiers à côté de README.md. Ne publiez ni le ZIP, ni ce guide, ni vos résultats <code>signatures.json</code> et <code>diagnostics.csv</code>.</div>
+<details><summary>Page 404 ou bouton « Add file » introuvable</summary><p>Ouvrez « Voir mon dépôt » et vérifiez que vous êtes connecté au bon compte. Si README.md apparaît, glissez les fichiers sur la liste ou choisissez <b>Add file → Upload files</b>. Si le dépôt est vide, utilisez <b>uploading an existing file</b> si ce lien apparaît. Sinon, revenez à l’étape 2 et créez un dépôt avec README sous un nom disponible.</p><label for="branch">Branche affichée au-dessus des fichiers</label><input id="branch" value="main">Si elle porte un autre nom, saisissez-le ici, puis réessayez le bouton d’envoi. Utilisez cette même branche à l’étape suivante.</details></section>
+<section><h2>Activer GitHub Pages</h2><a class="go" id="pages">Ouvrir les réglages Pages</a><p>Dans <b>Build and deployment</b>, réglez les trois champs suivants.</p><ol><li><b>Source</b> → <code>Deploy from a branch</code></li><li><b>Branch</b> → <code id="br"></code></li><li>À droite de la branche, choisissez <code>/(root)</code>.</li></ol><p>Cliquez sur <b>Save</b>. Attendez quelques minutes, puis actualisez la page GitHub.</p><div class="note">Quand <b>Visit site</b> ou <b>Your site is live at</b> apparaît, passez à l’étape suivante.</div><details><summary>Je ne trouve pas les réglages</summary>Dans votre dépôt, ouvrez <b>Settings → Pages</b>. Vérifiez que vous êtes propriétaire du dépôt, que celui-ci est public et que les fichiers ont bien été enregistrés sur la branche choisie.</details></section>
+<section><h2>Ouvrir l’application sur téléphone</h2><p>Testez d’abord le lien sur ordinateur. Vous devez voir <b>Smart Diagnostic</b> et les onglets <b>Mesurer</b>, <b>Apprendre</b> et <b>Diagnostiquer</b>.</p><a class="go" id="site">Ouvrir mon application</a><p id="address"></p><canvas id="qr" aria-label="QR code de votre application"></canvas><p>Scannez ce QR code avec l’appareil photo du téléphone. Ouvrez le lien dans Safari sur iPhone ou Chrome sur Android.</p><details><summary>Le lien affiche une erreur 404</summary>Le QR code représente l’adresse prévue et ne vérifie pas la publication. Revenez à l’étape 4 et utilisez <b>Visit site</b>. Vérifiez que le fichier s’appelle exactement <code>index.html</code> à la racine de la branche publiée. La première publication peut prendre jusqu’à dix minutes.</details></section>
+<section><h2>Installer l’application</h2>
+<p>Ouvrez le lien de l’étape 5 sur votre téléphone. Si vous avez déjà enregistré des mesures, exportez-les dans <b>Apprendre → Exporter les données JSON</b> avant de changer de navigateur ou d’installer l’application. Exportez également l’historique CSV si vous avez effectué des diagnostics.</p>
+<h3>Sur iPhone</h3><ol><li>Ouvrez le lien dans <b>Safari</b>. Touchez <b>Partager</b>, éventuellement dans le menu du navigateur.</li><li>Choisissez <b>Sur l’écran d’accueil</b>. Si l’option apparaît, activez <b>Ouvrir comme app web</b>, puis touchez <b>Ajouter</b>.</li></ol>
+<h3>Sur Android</h3><ol><li>Ouvrez le lien dans <b>Chrome</b>, puis ouvrez le menu à trois points.</li><li>Selon la version, choisissez <b>Installer et créer un raccourci</b>, <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>. Confirmez.</li></ol>
+<div class="note">Ouvrez l’icône sur le téléphone. Si vos exemples n’apparaissent plus, ouvrez <b>Apprendre → Importer un JSON</b> et choisissez votre sauvegarde. Vérifiez les effectifs avant de poursuivre.</div>
+<details><summary>Je n’ai pas de QR code sous la main</summary>Sur l’ordinateur, ouvrez le site avec le bouton de l’étape 5. Copiez l’adresse qui contient <code>github.io</code> et envoyez-la à votre propre adresse électronique. Sur le téléphone, ouvrez ce lien dans Safari ou Chrome. Vous pouvez aussi utiliser le site directement dans le navigateur.</details></section>
+<section><h2>Mesurer une fréquence</h2><p>Utilisez deux appareils. L’ordinateur émet le son et le téléphone le mesure. Le calcul de la fréquence est déjà programmé dans <code>app.js</code>. Vous pouvez effectuer cette manipulation avant de compléter le modèle.</p>
+<a class="go" id="source">Ouvrir le banc sonore sur l’ordinateur</a>
+<ol><li><b>Sur le téléphone</b>, ouvrez <b>Mesurer → Activer le micro</b>. Autorisez l’accès. Vérifiez que le message « Micro actif » apparaît et que le signal temporel réagit lorsque vous parlez.</li><li><b>Sur l’ordinateur</b>, utilisez les haut-parleurs à faible volume. Débranchez les écouteurs. Placez le téléphone à 30 cm du haut-parleur.</li><li>Cliquez sur <b>A</b>. Sur le téléphone, lisez <b>Fréquence dominante</b> et <b>Niveau numérique</b>. Attendez que les valeurs se stabilisent et notez-les. Faites de même pour <b>B</b> puis <b>Arrêt</b>.</li><li>Recommencez à 60 cm, sans changer le volume. Comparez les fréquences et les niveaux en dBFS.</li><li>Essayez brièvement <b>C</b> pour vérifier l’affichage, puis cliquez sur <b>Arrêt</b>. Gardez C pour l’étude du rejet. Ne l’ajoutez à aucun jeu d’exemples.</li></ol>
+<table><tr><th>Source</th><th>Fréquence émise</th><th>Utilisation</th></tr><tr><td>A</td><td>350 Hz</td><td>Référence</td></tr><tr><td>B</td><td>850 Hz</td><td>Autre régime</td></tr><tr><td>C</td><td>1 550 Hz</td><td>Son inconnu</td></tr><tr><td>Arrêt</td><td>Aucune tonalité</td><td>Bruit ambiant</td></tr></table>
+<p>Une légère différence entre les fréquences émises et mesurées est normale. À l’arrêt, le micro peut détecter le bruit de la salle.</p>
+<details><summary>Le téléphone affiche « N/D » ou « 0 Hz »</summary><p>Dans <b>Mesurer</b>, vérifiez l’autorisation du micro et l’adresse HTTPS. Touchez <b>Couper le micro</b>, puis <b>Activer le micro</b>. Si le signal réagit mais que la valeur reste à zéro, vérifiez que le son A sort bien du haut-parleur et rapprochez le téléphone.</p><p>Dans <b>Diagnostiquer</b>, la fréquence ne s’affiche qu’après une analyse réussie. Revenez dans <b>Mesurer</b> pour la lecture en direct.</p></details>
+<details><summary>Aucun son ne sort de l’ordinateur</summary>Vérifiez le volume de l’ordinateur, la sortie audio et le son de l’onglet. Cliquez de nouveau sur A. Vous pouvez également ouvrir <code>source_sonore.html</code> directement depuis le dossier décompressé.</details></section>
+<section><h2>Préparer les deux fonctions du modèle</h2>
+<p>Sur l’ordinateur, ouvrez votre fichier <code>model.js</code>. Repérez les deux parties marquées <code>TODO</code>. Conservez une copie du fichier de départ.</p><a class="go" id="model">Lire mon fichier model.js</a>
+<ol><li>Copiez le contenu du fichier avec le bouton de copie du code sur GitHub. Si nécessaire, cliquez sur <b>Raw</b> puis sélectionnez et copiez le texte.</li><li>Ouvrez ChatGPT ou l’outil d’IA générative de votre choix. Utilisez la consigne ci-dessous, puis ajoutez le contenu du fichier à la fin de votre message.</li><li>Lisez la proposition. Vérifiez les entrées, la règle de vote et le format du résultat avant de modifier le fichier.</li></ol>
+<label for="promptText">Exemple de consigne à adapter</label>
+<textarea readonly id="promptText" rows="11">Complète uniquement les fonctions JavaScript distance(a,b) et classify(samples,v,k,maxDistance) du fichier ci-dessous. Conserve leurs noms et leurs paramètres. Chaque signature est un tableau de dix nombres. Chaque exemple contient une propriété v et une propriété label valant 0, 1 ou 2.
+
+Calcule la distance euclidienne, puis sélectionne les k exemples les plus proches sans modifier le tableau initial. Si le nombre d’exemples est inférieur à k, lève une erreur. Compte les votes pour chaque classe. Retourne un objet {label, votes, d}, où votes est le tableau des trois effectifs et d la plus petite distance. Donne à label la valeur -1 si d dépasse maxDistance ou si aucune classe ne recueille strictement plus de la moitié des votes.
+
+Fournis le contenu complet de model.js, sans dépendance externe. Explique ensuite séparément le calcul et les cas de rejet.
+
+Voici mon fichier actuel :</textarea>
+<button id="copy">Copier la consigne</button><a href="https://chatgpt.com/" class="go">Ouvrir ChatGPT</a><p role="status" id="copied"></p>
+<div class="note">Avec k = 3, deux votes pour A et un pour B donnent A si le seuil est respecté. Trois votes différents doivent donner « Indéterminé ». Vérifiez que vous pouvez expliquer ces deux cas.</div></section>
+<section><h2>Modifier model.js sur GitHub</h2><p>Travaillez sur l’ordinateur, dans votre dépôt personnel. Le bouton suivant ouvre l’éditeur du fichier sur la branche choisie à l’étape 3.</p><a class="go" id="edit">Modifier model.js</a>
+<ol><li>Vérifiez le nom du dépôt et le nom du fichier <b>model.js</b>. Si vous voyez seulement le code, cliquez sur le crayon <b>Edit this file</b>.</li><li>Dans la réponse obtenue à l’étape précédente, copiez uniquement le code JavaScript des deux fonctions. N’incluez ni les explications, ni les délimiteurs du bloc de code.</li><li>Cliquez <b>dans la zone de code</b>. Sélectionnez son contenu avec <kbd>Ctrl + A</kbd> puis collez le nouveau code avec <kbd>Ctrl + V</kbd>. Sur Mac, utilisez la touche Commande à la place de Ctrl.</li><li>Vérifiez que <code>distance</code> et <code>classify</code> apparaissent chacune une seule fois comme définition, et que les erreurs provisoires « TODO 1 » et « TODO 2 » ont disparu.</li><li>Cliquez sur <b>Commit changes…</b>. Indiquez par exemple « Calcul de la distance et classification k-NN ». Choisissez l’enregistrement direct sur la branche publiée et confirmez avec <b>Commit changes</b>.</li></ol>
+<details><summary>Je ne vois pas le crayon ou le lien ne fonctionne pas</summary><p><a id="repoLink">Ouvrir mon dépôt</a>. Dans <b>Code</b>, vérifiez la branche et cliquez sur <b>model.js</b>. Vérifiez que vous êtes connecté au compte qui possède le dépôt. Si vous utilisez un éditeur local, enregistrez le fichier sous son nom exact, puis utilisez la page d’envoi de l’étape 3 pour remplacer uniquement ce fichier.</p></details>
+<div class="note">L’enregistrement sur GitHub ne modifie pas le ZIP de départ sur votre ordinateur. Vous récupérerez le code final à la dernière étape.</div></section>
+<section><h2>Vérifier les sept tests</h2><p>Attendez la fin de la publication. Dans l’onglet <a id="actions">Actions du dépôt</a>, vérifiez que la dernière publication de GitHub Pages est terminée avec succès.</p>
+<a class="go" id="tests">Ouvrir test_model.html</a><ol><li>Dans la page qui s’ouvre, cliquez sur <b>Lancer les tests</b>.</li><li>Comptez les lignes qui commencent par <b>OK</b>. Les sept doivent réussir.</li></ol>
+<table><tr><th>Test</th><th>Résultat attendu</th></tr><tr><td>1</td><td>La distance entre 0,2 et 0,5 vaut 0,3 lorsque les autres composantes sont identiques.</td></tr><tr><td>2, 3 et 4</td><td>Le cas fourni donne la classe 1 pour k = 1, 3 et 5.</td></tr><tr><td>5</td><td>Une distance trop grande entraîne un rejet.</td></tr><tr><td>6</td><td>Trois votes différents entraînent un rejet.</td></tr><tr><td>7</td><td>Un nombre insuffisant d’exemples déclenche une erreur.</td></tr></table>
+<details open><summary>Que faire en cas d’échec ?</summary><p>Si « TODO » apparaît encore, <a id="published">consultez le fichier publié</a>. Vérifiez la branche et la fin de la publication. Actualisez la page des tests.</p><p>Si le nouveau code est bien publié, relevez le message exact, identifiez la règle concernée et corrigez <code>model.js</code> à l’étape 9. Relancez les sept tests. Conservez les tests fournis sans les modifier.</p></details><div class="note">Sept résultats « OK » valident les cas de calcul fournis. La performance du diagnostic se mesure ensuite sur vos propres acquisitions.</div></section>
+<section><h2>Actualiser sur le téléphone</h2><p>Si vous avez gardé le même dépôt et la même adresse, le lien et le QR code restent valables.</p>
+<ol><li>Avant de recharger, sauvegardez les données déjà acquises dans <b>Apprendre → Exporter les données JSON</b>. Dans <b>Diagnostiquer</b>, exportez aussi l’historique CSV si vous avez réalisé des analyses. L’historique est propre à la session.</li><li>Connectez le téléphone à Internet. Dans le navigateur, actualisez la page. Pour l’application installée, fermez-la complètement puis ouvrez-la de nouveau.</li><li>Dans <b>Apprendre</b>, vérifiez les effectifs. Si nécessaire, utilisez <b>Importer un JSON</b> avec votre sauvegarde. L’import remplace les exemples présents.</li><li>Si vous disposez déjà des exemples requis, réglez k et le seuil, puis touchez <b>Entraîner / mettre à jour</b>. Sinon, passez à l’étape suivante pour les acquérir.</li></ol>
+<details><summary>Le téléphone affiche toujours une erreur TODO</summary>Ouvrez de nouveau l’adresse de l’étape 5 dans le navigateur du téléphone, puis actualisez-la en ligne. Contrôlez les tests à l’étape 10. Évitez d’effacer les données du navigateur ou de désinstaller l’application sans sauvegarde.</details></section>
+<section><h2>Entraîner et évaluer le modèle</h2><p>Utilisez le <a id="bench">banc sonore sur l’ordinateur</a> et l’application sur le téléphone. Activez le micro dans <b>Mesurer</b>. Choisissez l’état réel avant chaque acquisition et gardez le son stable pendant la mesure.</p>
+<table><tr><th>État</th><th>Apprentissage</th><th>Validation</th><th>Test final</th></tr><tr><td>Arrêt</td><td>8</td><td>4</td><td>2</td></tr><tr><td>A</td><td>8</td><td>4</td><td>2</td></tr><tr><td>B</td><td>8</td><td>4</td><td>2</td></tr></table>
+<ol><li><b>Apprentissage.</b> Pour chaque état, faites huit mesures avec <b>Acquérir pour apprendre</b>. Variez légèrement la position entre les mesures.</li><li><b>Validation.</b> Faites quatre nouvelles mesures par état avec <b>Acquérir pour tester</b>. Dans l’application, le « jeu test » sert ici à la validation. Gardez ces douze exemples identiques pour comparer les réglages.</li><li><b>Comparaison.</b> Dans <b>Apprendre</b>, fixez le seuil à 0,35. Essayez successivement k = 1, 3 et 5. À chaque fois, touchez <b>Entraîner / mettre à jour</b>, puis <b>Évaluer sur le jeu test</b>. Notez le score, les confusions et les rejets.</li><li><b>Son inconnu.</b> Avec k = 3, réglez le seuil à 0,15 et mettez à jour le modèle. Lancez C sur l’ordinateur. Dans <b>Diagnostiquer</b>, touchez <b>Lancer une analyse réelle</b> trois fois, en attendant chaque résultat. Refaites la série au seuil de 0,55 après mise à jour. Notez les réponses observées.</li><li><b>Test final.</b> Choisissez et fixez vos paramètres. Mettez à jour le modèle. Dans <b>Diagnostiquer</b>, réalisez deux nouvelles analyses par état connu. Notez l’état réel et la prédiction de chaque essai. Gardez ces six essais séparés des douze exemples de validation.</li></ol>
+<div class="note">Exportez <code>signatures.json</code> depuis <b>Apprendre</b> et <code>diagnostics.csv</code> depuis <b>Diagnostiquer</b> avant de fermer l’application. Conservez aussi l’ordre des états réels pour interpréter le CSV.</div></section>
+<section><h2>Préparer le dépôt sur EPREL</h2><p>Le travail individuel à rendre est le <b>projet guidé Smart Diagnostic</b>. Le TP est un exercice distinct.</p>
+<h3>Vérifier l’application</h3><p>Personnalisez le nom, les couleurs et le mode d’emploi. Ajoutez une fonctionnalité et vérifiez son comportement. Après les modifications, relancez les sept tests et vérifiez le micro, les paramètres et les exports sur le téléphone.</p>
+<h3>Récupérer la version finale</h3><a id="finalzip" class="go">Télécharger le ZIP du dépôt</a><p>Vous pouvez aussi ouvrir <a id="finalrepo">votre dépôt</a> et choisir <b>Code → Download ZIP</b> sur la branche publiée. Vérifiez que le ZIP contient bien votre version complétée de <code>model.js</code> et vos modifications.</p>
+<h3>Contrôler les éléments à remettre</h3>
+<ul><li>Le <a id="finalsite">lien HTTPS de l’application</a> et le ZIP du code final.</li><li>Les fichiers <code>signatures.json</code> et <code>diagnostics.csv</code>, à déposer uniquement sur EPREL.</li><li>Le compte rendu personnel de 2 à 3 pages présentant l’objectif, le protocole, les résultats, la comparaison des réglages, le test final, les limites, les captures d’écran et la fonctionnalité ajoutée.</li><li>Deux extraits de consignes et réponses utiles de l’IA, une erreur repérée et corrigée et vos propres vérifications.</li></ul>
+<div class="note">Pour la démonstration, préparez le téléphone et le banc sonore. Présentez A, B, l’arrêt, puis C, votre fonctionnalité et l’export CSV.</div></section>
+<footer><button class="alt" id="back">Retour</button><button id="next">Continuer</button></footer></article></div></main>
+<script>
+const QR=(()=>{let modules={},cache={};function require(k){if(!cache[k]){let m={exports:{}};cache[k]=m;modules[k](m,require)}return cache[k].exports}
+modules['./QR8bitByte']=function(module,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+modules['./QRBitBuffer']=function(module,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+modules['./QRErrorCorrectLevel']=function(module,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+modules['./QRMaskPattern']=function(module,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+modules['./QRMath']=function(module,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+modules['./QRMode']=function(module,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+modules['./QRPolynomial']=function(module,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+modules['./QRRSBlock']=function(module,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+modules['./QRUtil']=function(module,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+modules['./index']=function(module,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO <path d="M4 46v8" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M10 43v14" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M16 41v18" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M22 44v12" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M28 45v10" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M34 37v26" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M40 31v38" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M46 34v32" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M52 47v6" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M58 31v38" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M64 19v62" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M70 20v60" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M76 37v26" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M82 33v34" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M88 12v76" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M94 8v84" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M100 26v48" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M106 42v16" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M112 16v68" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M118 8v84" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M124 20v60" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M130 44v12" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M136 29v42" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M142 19v62" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M148 25v50" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M154 40v20" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M160 41v18" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M166 33v34" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M172 34v32" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M178 41v18" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M184 47v6" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M190 43v14" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M196 42v16" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M202 45v10" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M208 47v6" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/><path d="M214 47v6" stroke="#79e3cc" stroke-width="3" stroke-linecap="round"/> INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+return require('./index')})();
+const $=id=>document.getElementById(id), names=["app.js", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest", "model.js", "source_sonore.html", "style.css", "sw.js", "test_model.html"],steps=['Fichiers','Dépôt GitHub','Envoi','Publication','Lien et QR code','Installation','Fréquences','Modèle k-NN','Édition du code','Sept tests','Mise à jour','Évaluation','Dépôt EPREL'],panels=document.querySelectorAll('section');
+let pos=0,base='',site='';
+for(let n of names){let c=document.createElement('code');c.textContent=n;$('list').append(c)}
+$('check').onchange=()=>{let a=Array.from($('check').files,f=>f.name),missing=names.filter(x=>!a.includes(x)),extra=a.filter(x=>!names.includes(x));$('report').textContent=missing.length||extra.length||a.length!==10?'Sélection à revoir. '+(missing.length?'Manquants : '+missing.join(', ')+'. ':'')+(extra.length?'À retirer : '+extra.join(', '):''):'Les 10 noms correspondent. Passez à la création du dépôt.'};
+document.querySelectorAll('a:not([download])').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+steps.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b>'+s;b.onclick=()=>show(i);$('menu').append(b)});
+function links(){let m=$('repo').value.trim().match(/^https:\/\/github\.com\/([a-z0-9][a-z0-9-]{0,38})\/([a-z0-9_.-]{1,100})\/?$/i),name=m?m[2].replace(/\.git$/i,''):'';
+base=m&&name&&!/^\.+$/.test(name)?'https://github.com/'+m[1]+'/'+name:'';
+$('warn').textContent=base?'Format reconnu. Les liens sont prêts.':'Collez le lien principal de votre dépôt, sans /settings ni /tree/main.';
+$('next').disabled=pos===1&&!base;if(!base)return;
+let branch=$('branch').value.trim()||'main';$('upbr').textContent=$('br').textContent=branch;$('home').href=base;$('upload').href=base+'/upload/'+branch.split('/').map(encodeURIComponent).join('/');$('pages').href=base+'/settings/pages';
+let host=m[1].toLowerCase()+'.github.io';site='https://'+host+'/'+(name.toLowerCase()===host?'':name+'/');$('site').href=site;$('address').textContent=site;$('address').style.overflowWrap='anywhere';$('tests').href=site+'test_model.html';$('source').href=site+'source_sonore.html';
+let ref=branch.split('/').map(encodeURIComponent).join('/');
+$('model').href=base+'/blob/'+ref+'/model.js';$('edit').href=base+'/edit/'+ref+'/model.js';$('repoLink').href=$('finalrepo').href=base;$('actions').href=base+'/actions';$('published').href=site+'model.js';$('bench').href=site+'source_sonore.html';$('finalzip').href=base+'/archive/refs/heads/'+ref+'.zip';$('finalsite').href=site}
+$('copy').onclick=async()=>{let t=$('promptText'); t.focus();t.select();try{await navigator.clipboard.writeText(t.value);$('copied').textContent='Consigne copiée. Ajoutez le contenu de model.js.'}catch{let ok=false;try{ok=document.execCommand('copy')}catch{}$('copied').textContent=ok?'Consigne copiée. Ajoutez le contenu de model.js.':'Le texte est sélectionné. Utilisez Ctrl + C ou Commande + C.'}};
+function show(i){if(i>1&&!base)i=1;pos=i;panels.forEach((p,j)=>{p.hidden=i!==j;$('menu').children[j].toggleAttribute('aria-current',i===j)});$('bar').value=i+1;$('count').textContent='ÉTAPE '+(i+1)+' SUR 13';$('back').disabled=!i;$('next').disabled=i===1&&!base;$('next').textContent=i===12?'Revenir au début':'Continuer';if(i===4)draw();if(i===1&&!base)$('repo').focus({preventScroll:true});$('menu').children[i].scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(0,0)}
+function draw(){let q=new QR(-1,1);q.addData(site);q.make();let c=$('qr'),n=q.getModuleCount();c.width=c.height=(n+8)*8;let g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.fillStyle='#102e46';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))g.fillRect((j+4)*8,(i+4)*8,8,8)}
+$('repo').oninput=$('branch').oninput=links;$('next').onclick=()=>show((pos+1)%13);$('back').onclick=()=>show(pos-1);show(0)
+</script></html>
