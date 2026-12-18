@@ -1,1 +1,46 @@
-:root{color-scheme:light;--ink:#11263d;--teal:#086f72;--muted:#52677b;--line:#d8e3e9;--bg:#edf3f6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}header{background:#10233a;color:white;padding:19px max(16px,calc((100vw - 880px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;gap:12px;align-items:center}.brand img{width:44px;height:44px;border-radius:12px}h1{font-size:21px;margin:0}header p{font-size:12px;color:#b8d4e5;margin:2px 0}.tag{font-size:11px;border:1px solid #6b879d;border-radius:20px;padding:5px 9px;white-space:nowrap}main{max-width:900px;margin:auto;padding:16px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}button,.file{border:1px solid #afc3cf;border-radius:8px;background:white;color:var(--ink);padding:10px 12px;font:600 14px system-ui;cursor:pointer;text-align:center}button.active,.primary{background:var(--teal);color:white;border-color:var(--teal)}button:disabled{opacity:.5;cursor:wait}section{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}h2{font-size:21px;margin:0 0 8px}h3{font-size:16px;margin:18px 0 9px}p{margin:7px 0 13px}small,.hint,footer{color:var(--muted);font-size:12px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.plots,.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.plot,.stats>div,.result{background:#f1f6f7;border:1px solid var(--line);border-radius:10px;padding:10px}.plot h3{margin:0 0 5px}canvas{width:100%;height:auto;display:block;background:#10233a;border-radius:6px}.stats{margin:12px 0}.stats strong{display:block;font-size:20px;color:var(--teal);margin-top:5px}label:not(.file){display:block;font-size:14px;font-weight:600;margin:12px 0}select,input[type=number]{display:block;width:100%;border:1px solid #aebfc8;padding:9px;border-radius:6px;background:white;color:var(--ink);font:inherit;margin-top:5px}table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}td,th{border-bottom:1px solid var(--line);padding:8px 4px;text-align:center}td:first-child,th:first-child{text-align:left}.file input{display:block;font-size:11px;max-width:180px;margin:4px auto 0}.result{margin:12px 0}.result h2{color:var(--teal)}.bar{height:8px;background:#d8e6e9;border-radius:5px;overflow:hidden;margin:2px 0 9px}.bar i{display:block;height:100%;background:#087f81}footer{margin:13px 3px}#history{max-height:160px;overflow:auto;font-size:13px}#status,#modelStatus,#diagStatus{font-size:13px;color:#36566a} [hidden]{display:none!important}@media(max-width:600px){header{padding:14px 12px}.tag{display:none}main{padding:10px}section{padding:12px}nav button{font-size:12px;padding:10px 4px}.plots{grid-template-columns:1fr}.stats strong{font-size:18px}.plot h3{font-size:14px}.actions button{flex:1}h2{font-size:19px}}
+:root{color-scheme:light;--ink:#1b1b3a;--accent:#4f46e5;--muted:#5a5f7a;--line:#dcdcf0;--bg:#eeeef9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header{background:#1e1b4b;color:white;padding:19px max(16px,calc((100vw - 880px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;gap:12px;align-items:center}
+.brand img{width:44px;height:44px;border-radius:12px}
+h1{font-size:21px;margin:0}
+header p{font-size:12px;color:#c7c4ee;margin:2px 0}
+.tag{font-size:11px;border:1px solid #8b86d6;border-radius:20px;padding:5px 9px;white-space:nowrap}
+main{max-width:900px;margin:auto;padding:16px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
+button,.file{border:1px solid #b9b6dd;border-radius:8px;background:white;color:var(--ink);padding:10px 12px;font:600 14px system-ui;cursor:pointer;text-align:center}
+button.active,.primary{background:var(--accent);color:white;border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:wait}
+section{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}
+h2{font-size:21px;margin:0 0 8px}
+h3{font-size:16px;margin:18px 0 9px}
+p{margin:7px 0 13px}
+small,.hint,footer{color:var(--muted);font-size:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.plots,.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plot,.stats>div{background:#f3f2fb;border:1px solid var(--line);border-radius:10px;padding:10px}
+.plot h3{margin:0 0 5px}
+canvas{width:100%;height:auto;display:block;background:#10233a;border-radius:6px}
+.stats{margin:12px 0}
+.stats strong{display:block;font-size:20px;color:var(--accent);margin-top:5px}
+label:not(.file){display:block;font-size:14px;font-weight:600;margin:12px 0}
+select,input[type=number]{display:block;width:100%;border:1px solid #b3b1d6;padding:9px;border-radius:6px;background:white;color:var(--ink);font:inherit;margin-top:5px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 4px;text-align:center}
+td:first-child,th:first-child{text-align:left}
+.file input{display:block;font-size:11px;max-width:180px;margin:4px auto 0}
+.result{margin:12px 0;background:#1e1b4b;color:white;border-radius:10px;padding:14px}
+.result small,.result p{color:#c7c4ee}
+.result h2{color:#a5b4fc;font-size:26px}
+.bar{height:8px;background:#3a3680;border-radius:5px;overflow:hidden;margin:2px 0 9px}
+.bar i{display:block;height:100%;background:#a5b4fc}
+.guide{background:white;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.guide summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.guide ol{margin:10px 0 4px;padding-left:20px;font-size:14px}
+.guide li{margin:5px 0}
+footer{margin:13px 3px}
+#history{max-height:160px;overflow:auto;font-size:13px}
+#status,#modelStatus,#diagStatus{font-size:13px;color:#3d4270}
+[hidden]{display:none!important}
+@media(max-width:600px){header{padding:14px 12px}.tag{display:none}main{padding:10px}section{padding:12px}nav button{font-size:12px;padding:10px 4px}.plots{grid-template-columns:1fr}.stats strong{font-size:18px}.plot h3{font-size:14px}.actions button{flex:1}h2{font-size:19px}}
